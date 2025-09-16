@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+
+    <table>
+        <caption><h2>Your Wedding Ring Orders</h2></caption>
+
+        {% for item in orders %}
+            <tr>
+                <td>
+                    Size {{item[2]}} {{item[3]}} gold model {{item[4]}} wedding ring. 
+                </td>
+                <td>€{{item[5]}}</td>
+            </tr>
+        {% endfor%}
+    </table>
+
+
+    <p>Balance remaining on orders: {{ balance }}</p>
+    <h2>Pay Deposit</h2>
+    <form action="" method="post" novalidate>
+        {{ form.hidden_tag() }}
+        {{ form.deposit.label }}
+        {{ form.deposit() }}
+        {% for error in form.deposit.errors %}
+            {{ error }}
+        {% endfor %}
+        <br>
+        {{ form.submit() }}
+    </form>
+
+
+{% endblock%}

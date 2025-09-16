@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block main_content %}
+
+    <form action="" method="post" novalidate>
+        {{ form.hidden_tag() }}
+    
+        <h2>Introduction</h2>
+        <p>All of our wedding jewellery custom made for each customer. You will
+            select the style of rings you want, the metal you want them to made of, and  the sizes.
+            The rings will take 4-6 weeks to make, then we will ship them to you. If you are replacing
+            a wedding ring, you can go through this process once; However for 2 rings you can just fill
+            out and submit this form twice.
+        </p>
+    
+        <h2>Sizes</h2>
+        <p>
+            We make our rings to the specifications of the international sizing system. If you are unsure about 
+            your finger size in the International sizing system,
+            you can take a piece of string, wrap it around your ring finger, note the length of string required
+            to do this in millimetres, and enter this measurement. Of course, if you have ring sizers, the measurement they produce would be better.
+        </p>
+        <p>Ring Size</p>
+            {{ form.size() }}
+            {% for error in form.size.errors %}
+                {{ error }}
+            {% endfor %}
+        
+        <h2>Metal</h2>
+        <p>
+            For your ring(s), you can choose a metal from the choices below for your ring to be made of.
+            Between the 3 varieties of Gold, there is no difference in durability or price.
+        </p>
+    
+        <ul>
+            <li>Yellow Gold</li>
+            <li>White Gold</li>
+            <li>Rose Gold</li>
+        </ul>
+    
+        <p>Ring Metal</p>
+        {{ form.metal() }}
+        {% for error in form.metal.errors %}
+            {{ error }}
+        {% endfor %}
+    
+        <h2>Models</h2>
+        <p>
+            Finally, you can choose the style of wedding ring you want. We offer everything from a simple
+            and classic plain band to contemporary styles with patterns and diamonds. Take a look at the 
+            images below and then you can select the code of the style you want. Please note that these
+            pitures are representative of the shape and style of the final ring, they will look slightly
+            different according to your ring size, and of course the colour will vary depending on your
+            metal choice.
+        </p>
+        
+        <h3>Gents</h3>
+        <p>
+            <figure>
+                <figcaption>Broad Plain Band</figcaption>
+                <img src="../static/images/wedding/1.jpg" alt="">
+            </figure>
+
+            <figure>
+                <figcaption>Broad Celtic Band</figcaption>
+                <img src="../static/images/wedding/2.jpg" alt="">
+            </figure>
+
+            <figure>
+                <figcaption>Broad Segmented Band</figcaption>
+                <img src="../static/images/wedding/3.jpg" alt="">
+            </figure>
+        </p>
+        <h3>Ladies</h3>
+        <p>
+            <figure>
+                <figcaption>Narrow Plain Band</figcaption>
+                <img src="../static/images/wedding/4.jpg" alt="">
+            </figure>
+
+            <figure>
+                <figcaption>Narrow Band With Channel Set Diamonds</figcaption>
+                <img src="../static/images/wedding/5.jpg" alt="">
+            </figure>
+
+            <figure>
+                <figcaption>Narrow Band With Pavé Set Diamonds</figcaption>
+                <img src="../static/images/wedding/6.jpg" alt="">
+            </figure>
+        </p>
+
+        <p>Ring Model</p>
+        {{ form.model() }}
+
+        <p>If you are happy with the choices you have made, click submit to place your order. You do not need to pay for the item all at once, you can pay in deposits.</p>
+        {{form.submit()}}
+    </form>
+    
+
+
+{% endblock %}

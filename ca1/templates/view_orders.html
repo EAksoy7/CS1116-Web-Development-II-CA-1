@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block main_content %}
+
+    <table>
+        {% if orders %}
+        <tr>
+            <th scope="col">Customer</th>
+        </tr>
+            {% for order in orders%}
+                <tr>
+                    <td><a href="{{url_for('view_orders_by_customer', customer_email=order['customer_email'])}}">View orders from {{order['customer_email']}}</a></td>
+                </tr>
+            {% endfor %}
+        {% elif sorted_orders %}
+        <tr>
+            <th scope="col">Model</th>
+            <th scope="col">Metal</th>
+            <th scope="col">Size</th>
+            <th scope="col">Balance</th>
+        </tr>
+            {% for order in sorted_orders%}
+                <tr>
+                    <td>{{ order['model'] }}</td>
+                    <td>{{ order['metal'] }}</td>
+                    <td>{{ order['size'] }}</td>
+                    <td>€{{ order['price'] }}</td>
+                </tr>
+            {% endfor %}
+        {% endif %}
+    </table>
+
+{% endblock %}

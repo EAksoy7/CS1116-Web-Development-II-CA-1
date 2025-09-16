@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+
+    <h1>Your Cart</h1>
+    {% if cart %}
+        <table>
+            <tr>
+                <th scope="col">Quantity</th>
+                <th scope="col">Item</th>
+                <th scope="col">Price</th>
+            </tr>
+        {% for stock_id in cart %}
+            <tr>
+                <td>{{ cart[stock_id] }}</td>
+                <td>{{ names[stock_id] }}</td>
+                <td>€{{ prices[stock_id] }}</td>
+                <td><a href="{{url_for('remove_from_cart', stock_id=stock_id)}}">Remove Item</a></td>
+            </tr>
+        {% endfor %}
+        {% if message %}
+            <p>{{ message }}</p>
+        {% endif %}
+            <tr>
+                <th scope="row">Total Price</th>
+                <td colspan="2">€{{ total_price }}</td>
+            </tr>
+        </table>
+        <p><a href="{{url_for('checkout')}}">Confirm purchase and checkout</a></p>
+    {% else %}
+        <p>You currently do not have any items in your cart. You can browse our selection 
+            <a href="{{url_for('gallery')}}">here</a>.</p>
+    {% endif %}
+
+
+{% endblock %}

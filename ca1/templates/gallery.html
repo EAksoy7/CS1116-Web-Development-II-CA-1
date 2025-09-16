@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+
+<table>
+    <caption><h2>Gallery</h2></caption>
+    {% for item in stock%}
+    <tr>
+        <td><img src="../static/images/other/{{item['stock_id']}}.jpg"></td>
+        <td>{{ item["name"] }}</td>
+        <td>€{{ item["price"] }}</td>
+        {% if item["quantity"] > 5 %}
+            <td>In stock</td>
+        {% elif item["quantity"] > 0 %}
+            <td>Low stock</td>
+        {% endif %}
+        <td><a href="{{url_for('stock_detail', stock_id=item['stock_id'])}}">More details on this item</a></td>
+    </tr>
+    {% endfor %}
+</table>
+<br>
+
+{% endblock %}

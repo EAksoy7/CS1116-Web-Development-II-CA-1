@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+
+    <p><b>Warning: Once your account has been deleted, it cannot be recovered. Any wedding ring orders you have currently placed will also be lost, and we cannot guarantee that your deposits will be refunded.</b></p>
+    <form action="" method="post" novalidate>
+        {{ form.hidden_tag() }}
+        {{ form.password.label}}
+        {{ form.password() }}
+        {% for error in form.password.errors %}
+            {{ error }}
+        {% endfor %}
+        <br>
+        {{ form.deletePhrase.label }}
+        {{ form.deletePhrase() }}
+        {% for error in form.deletePhrase.errors %}
+            {{ error }}
+        {% endfor %}
+        <br>
+        {{ form.submit() }}
+    </form>
+
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block main_content %}
+
+    <table>
+        <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">Date</th>
+            <th scope="col">Link</th>
+        </tr>
+        {% for message in messages%}
+            <tr>
+                <td>{{ message["customer_name"] }}</td>
+                <td>{{ message["customer_email"] }}</td>
+                <td>{{ message["date"] }}</td>
+                <td><a href="{{url_for('view_message', message_id=message['message_id'])}}">View Message</a></td>
+            </tr>
+        {% endfor%}
+    </table>
+
+{% endblock %}

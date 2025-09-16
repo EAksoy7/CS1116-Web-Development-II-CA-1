@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+ 
+    <form action="" method="post" novalidate enctype="multipart/form-data">
+
+        {{ form.hidden_tag() }}
+        {{ form.name.label }}
+        {{ form.name() }}
+        {% for error in form.name.errors %}
+            {{ error }}
+        {% endfor %}
+        <br>
+        {{ form.quantity.label }}
+        {{ form.quantity() }}
+        {% for error in form.quantity.errors %}
+            {{ error }}
+        {% endfor %}
+        <br>
+        {{ form.price.label }}
+        {{ form.price() }}
+        {% for error in form.price.errors %}
+            {{ error }}
+        {% endfor %}
+        <br>
+        {{ form.img.label }}
+        {{ form.img() }}
+        {% for error in form.img.errors %}
+            {{ error }}
+        {% endfor %}
+        <br>
+        {{ form.submit() }}
+    </form>
+
+{% endblock%}

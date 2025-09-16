@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Appsoy Jewellers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <section>
+        <header><h1>Appsoy Jewellers</h1></header>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('mainpage') }}">Main Page</a></li>
+                <li><a href="{{ url_for('gallery') }}">Gallery</a></li>
+                <li><a href="{{ url_for('wedding')}}">Wedding Jewellery</a></li>
+                <li><a href="{{ url_for('account') }}">Account</a></li>
+                <li><a href="{{ url_for('contact' )}}">Contact</a></li>
+                <li><a href="{{ url_for('cart') }}">View your cart</a></li>
+            </ul>
+        </nav>
+    </section>
+
+
+    <main>
+        {% block main_content %}
+        
+        {% endblock %}
+    </main>
+
+    <footer>
+        <small>
+        <p>Appsoy Jewellers, 123 Notsaintpatrick's street, Cork, Ireland</p>
+        <p>021 123 4567</p>
+        </small>
+    </footer>
+    
+</body>
+
+</html>

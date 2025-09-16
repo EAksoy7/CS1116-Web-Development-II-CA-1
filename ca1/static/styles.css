@@ -1,0 +1,45 @@
+body {
+    background-color: darkgray;
+}
+
+table {
+    border-collapse: collapse;
+    height: auto;
+    display: block;
+    overflow-y: scroll;
+}
+
+h1, h2{
+    text-align: center;
+}
+
+th, td {
+    border: 1px solid gold;
+    background-color: black;
+    color: gold;
+}
+
+img {
+    max-width: 20%;
+    border: 2px solid black;
+}
+
+section {
+    background-color: black;
+}
+
+header, footer, nav{
+    background-color: black;
+    color: gold;
+    text-align: center;
+}
+
+nav > ul, nav li {
+    display: inline;
+}
+
+nav a {
+    color: gold;
+    text-decoration: none;
+    padding: 1em;
+}

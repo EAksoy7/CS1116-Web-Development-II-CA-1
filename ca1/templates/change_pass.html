@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+
+    <form action="" method="post" novalidate>
+        {{ form.hidden_tag() }}
+        {{ form.currentPass.label }}
+        {{ form.currentPass() }}
+        {% for error in form.currentPass.errors %}
+            {{ error }}
+        {% endfor %}
+        <br>
+        {{ form.NewPassword.label }}
+        {{ form.NewPassword() }}
+        {% for error in form.NewPassword.errors %}
+            {{ error }}
+        {% endfor %}
+        <br>
+        {{ form.newPass2.label }}
+        {{ form.newPass2() }}
+        {% for error in form.newPass2.errors %}
+            {{ error }}
+        {% endfor %}
+        <br>
+        {{ form.submit() }}
+
+    </form>
+    {{ message }}
+
+
+{% endblock %}

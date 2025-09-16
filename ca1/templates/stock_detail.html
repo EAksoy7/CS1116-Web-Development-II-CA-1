@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+
+    <h2>Details for {{ stock["name"] }}</h2>
+
+    <figure>
+        <img src="../static/images/other/{{stock['stock_id']}}.jpg">
+    </figure>
+    {% if stock["quantity"] > 0 %}
+        <p>We currently have {{stock["quantity"]}} of this item in stock</p>
+    {% else %}
+        <p>This item is currently out of stock. We are unsure of when we will have it back in stock,
+            but if the item is something you really want, we can special order it for you. There will
+            be a delay in the delivery, though.
+        </p>
+    {% endif %}
+    <p>Price: €{{stock["price"]}}</p>
+    <p>{{stock['description']}}</p>
+
+    <p><a href="{{url_for('add_to_cart', stock_id=stock['stock_id'])}}">Add to cart</a></p>
+
+
+{% endblock %}
